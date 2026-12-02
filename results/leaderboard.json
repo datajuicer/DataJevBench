@@ -1280,6 +1280,109 @@
       }
     },
     {
+      "id": "20261202-visionjev-v0-2-9b",
+      "model": "VisionJEV-v0.2-9B",
+      "model_id": "taoszhang/VisionJEV-v0.2-9B",
+      "model_revision": "6facb3988b98d2d04ad5d3bf675f57f8c0927933",
+      "evaluated_at": "2026-12-02",
+      "backend": "d3_server.py · HTTP /v1/systemone",
+      "inference_note": "BF16, native single-pass d3 typed decision readout, temperature 1.",
+      "settings": {
+        "concurrency": 1,
+        "max_input_tokens": 131072,
+        "temperature": 1.0,
+        "calibration": "native",
+        "dtype": "bfloat16",
+        "timeout_seconds": 900,
+        "transport_retries": 1,
+        "temperature_by_kind": {}
+      },
+      "overall": {
+        "accuracy": 0.696,
+        "brier": 0.3984676253368231,
+        "correct": 348,
+        "ece": 0.06361425216908108,
+        "missing": 0,
+        "probabilistic": 500,
+        "total": 500,
+        "valid": 500
+      },
+      "by_subset": {
+        "D1": {
+          "accuracy": 0.7666666666666667,
+          "brier": 0.2932150681062338,
+          "correct": 69,
+          "ece": 0.08500633614054795,
+          "missing": 0,
+          "probabilistic": 90,
+          "total": 90,
+          "valid": 90
+        },
+        "D2": {
+          "accuracy": 0.4777777777777778,
+          "brier": 0.6389560267368384,
+          "correct": 43,
+          "ece": 0.10270769448690618,
+          "missing": 0,
+          "probabilistic": 90,
+          "total": 90,
+          "valid": 90
+        },
+        "D3": {
+          "accuracy": 0.7375,
+          "brier": 0.3215227433775193,
+          "correct": 59,
+          "ece": 0.11560487595306679,
+          "missing": 0,
+          "probabilistic": 80,
+          "total": 80,
+          "valid": 80
+        },
+        "D4": {
+          "accuracy": 0.74,
+          "brier": 0.3203164910305156,
+          "correct": 74,
+          "ece": 0.080869450407936,
+          "missing": 0,
+          "probabilistic": 100,
+          "total": 100,
+          "valid": 100
+        },
+        "D5": {
+          "accuracy": 0.75,
+          "brier": 0.34606659377056415,
+          "correct": 60,
+          "ece": 0.1589753895334585,
+          "missing": 0,
+          "probabilistic": 80,
+          "total": 80,
+          "valid": 80
+        },
+        "D6": {
+          "accuracy": 0.7166666666666667,
+          "brier": 0.4983269676272824,
+          "correct": 43,
+          "ece": 0.18863263194424995,
+          "missing": 0,
+          "probabilistic": 60,
+          "total": 60,
+          "valid": 60
+        }
+      },
+      "evidence": {
+        "raw_results_sha256": "fb9e004fa2f4b9f7186196ba17c9a5d2e9a603f2f5ce28a5d49f92255f9d9afe",
+        "source_scores_sha256": "0cd6ac69ae97ca46d1a0116889cfbb97607987724ee6cf7a4be7c0b48596c84e",
+        "environment_sha256": "fe3e2128f13f0656079da4e1c6943ea88f71821866a4e2d8b557725fce0f2726",
+        "model_files_sha256": {
+          "tokenizer.json": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+          "d3_runtime.py": "fa489bdcdcb996869a80038dac67f938ee07cc2cb2f39830af78d86afbb0ec19",
+          "d3_server.py": "766a20a69101e36ab0535a1ec683379db422380a83091f0eccd7e82edb6a02de"
+        },
+        "receipts_url": "https://huggingface.co/datasets/taoszhang/VisionJEV-v0.2-9B-eval-results/tree/main/datajevbench",
+        "predictions_sha256": "fb9e004fa2f4b9f7186196ba17c9a5d2e9a603f2f5ce28a5d49f92255f9d9afe"
+      }
+    },
+    {
       "id": "20261028-strands-decider-26b-a4b-gemma4-v1-2610",
       "model": "Strands Decider 26B-A4B (Gemma 4)",
       "model_id": "strands-decider-26B-A4B-gemma4-v1-2610",

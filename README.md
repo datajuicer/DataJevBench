@@ -107,7 +107,8 @@ Evaluation snapshot: **2026-10-28**
 | 11 | Cloudflare Clef (27B) | 73.6% | 500/500 | 0.0787 | 0.3670 |
 | 12 | Microsoft Decision-1 | 72.6% | 500/500 | 0.0948 | 0.3797 |
 | 13 | GPT-6 Luna Decisions | 71.2% | 500/500 | 0.1047 | 0.4162 |
-| 14 | Strands Decider 26B-A4B (Gemma 4) | 60.6% | 500/500 | 0.0779 | 0.4873 |
+| 14 | VisionJEV-v0.2-9B | 69.6% | 500/500 | 0.0636 | 0.3985 |
+| 15 | Strands Decider 26B-A4B (Gemma 4) | 60.6% | 500/500 | 0.0779 | 0.4873 |
 
 <!-- results:end -->
 

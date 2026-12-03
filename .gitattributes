@@ -1,0 +1,4 @@
+# The v0.5 release verifies these files against byte-level SHA-256 digests.
+/benchmark/records.jsonl text eol=lf
+/benchmark/inputs.jsonl text eol=lf
+/datajevbench/contract_v05.py text eol=lf

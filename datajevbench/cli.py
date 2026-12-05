@@ -109,13 +109,20 @@ def main(argv: list[str] | None = None) -> None:
                         "engine": args.engine, "engine_options": options, "settings": settings}
             if args.engine == "datajevbench.engines:create_http" and options.get("model_id") != args.model_id:
                 raise ValueError("HTTP model_id differs from --model-id")
-            engine = load_engine(args.engine, options)
+            prepare_engine = None
+            if args.engine == "datajevbench.predict:create_predict":
+                from .predict import PredictAdapter
+
+                engine = PredictAdapter(_defer_backend=True, **options)
+                identity["adapter_sources_sha256"] = engine.source_hashes
+                prepare_engine = engine.prepare_backend
+            else:
+                engine = load_engine(args.engine, options)
             module = importlib.import_module(args.engine.split(":", 1)[0])
             if getattr(module, "__file__", None):
                 identity["engine_source_sha256"] = sha256(Path(module.__file__))
-            if args.engine == "datajevbench.predict:create_predict":
-                identity["adapter_sources_sha256"] = engine.source_hashes
-            output = run_evaluation(assets, args.out, engine, identity, args.resume, args.limit)
+            output = run_evaluation(assets, args.out, engine, identity, args.resume, args.limit,
+                                    prepare_engine=prepare_engine)
         elif args.command == "score":
             output = score_run(assets, args.run)
     print(json.dumps(output, ensure_ascii=False, indent=2))

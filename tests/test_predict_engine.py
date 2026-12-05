@@ -117,16 +117,20 @@ class PredictTest(unittest.TestCase):
                     "--dataset", str(settings), "--inputs", str(settings), "--settings", str(settings),
                     "--model-id", "toy", "--model-revision", "r1", "--backend", "python",
                     "--backend-revision", "r1", "--out", str(root / "run")]
-            with patch("datajevbench.cli.verify_assets", return_value=assets()), redirect_stdout(io.StringIO()):
+            with (patch("datajevbench.cli.verify_assets", return_value=assets()),
+                  patch(f"{__name__}.Model", wraps=Model) as factory,
+                  redirect_stdout(io.StringIO())):
                 main(argv)
                 meta = json.loads((root / "run/environment.json").read_text())
                 hashes = meta["identity"]["adapter_sources_sha256"]
                 self.assertIn(str(helper.resolve()), hashes)
                 self.assertIn(str(Path(__file__).resolve()), hashes)
                 main(argv + ["--resume"])
+                self.assertEqual(factory.call_count, 1)
                 helper.write_text("revision = 2\n")
                 with self.assertRaisesRegex(ValueError, "identical identity"):
                     main(argv + ["--resume"])
+                self.assertEqual(factory.call_count, 1)
 
     def test_critical_backend_failure_stops_and_preserves_attempts(self):
         class Failure(RuntimeError):

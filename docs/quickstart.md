@@ -67,6 +67,16 @@ python -m datajevbench score --run runs/your-model-v05
 
 Use `run --resume` with the original arguments to retry pending or failed tasks. Assets, model configuration, adapter code and diagnostic limit must match. Successful tasks are skipped and all attempts remain in the log. Scoring uses the latest attempt for each task.
 
+Use separate output directories for independent runs. If another `run`,
+`run --resume`, or `score` command is already writing the same directory,
+the second command exits with a run-in-use error. Once the owner exits, you
+can retry with the original arguments. The `.run.lock` file can stay in the
+directory across runs.
+
+Resume verifies predictions it will reuse against the original recorded model output
+before repairing the journal or sending any pending requests. Scoring checks
+that the journal contains only the task IDs allowed by the original run limit.
+
 ## Check the repository without model access
 
 ```bash

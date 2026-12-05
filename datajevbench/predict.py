@@ -1,6 +1,7 @@
 """Bridge model-owned predict(state, questions) implementations without GPU dependencies."""
 
 from copy import deepcopy
+from functools import cached_property
 import importlib
 from pathlib import Path
 
@@ -10,7 +11,7 @@ from .engines import normalize_answers
 
 class PredictAdapter:
     def __init__(self, *, factory: str, factory_options: dict | None = None,
-                 source_files: list[str] | None = None):
+                 source_files: list[str] | None = None, _defer_backend: bool = False):
         if not isinstance(factory, str) or factory.count(":") != 1:
             raise ValueError("factory must use module:attribute syntax")
         if factory_options is not None and not isinstance(factory_options, dict):
@@ -23,9 +24,20 @@ class PredictAdapter:
         paths = {Path(path).resolve() for path in (source_files or [])}
         paths.add(Path(module.__file__).resolve())
         self.source_hashes = {str(path): sha256(path) for path in sorted(paths)}
-        self.backend = getattr(module, attribute)(**deepcopy(factory_options or {}))
-        if not callable(getattr(self.backend, "predict", None)):
+        self._factory = getattr(module, attribute)
+        self._factory_options = deepcopy(factory_options or {})
+        if not _defer_backend:
+            self.prepare_backend()
+
+    @cached_property
+    def backend(self):
+        backend = self._factory(**deepcopy(self._factory_options))
+        if not callable(getattr(backend, "predict", None)):
             raise TypeError("Factory must return an object with predict(state, questions)")
+        return backend
+
+    def prepare_backend(self) -> None:
+        _ = self.backend
 
     def __call__(self, request: dict) -> dict:
         if set(request) != {"id", "state", "question", "labels"}:

@@ -141,6 +141,7 @@ python -m datajevbench score --run runs/your-model-v05
 ```
 
 评分写入 `scores.json`，不调用模型。`run --resume` 在资产与配置一致时重试未完成或失败的任务，保留全部尝试记录。
+本地 `predict` 适配器在初始化模型前验证已有运行记录和源文件摘要。续跑已完成的任务时无需构造模型后端。
 
 ## 贡献与复现
 

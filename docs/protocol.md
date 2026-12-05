@@ -51,6 +51,6 @@ Accepted probabilities are scored as returned. Answer-only outputs contribute to
 
 Each output directory contains `environment.json`, an append-only `results.jsonl`, and `scores.json` after scoring. The `datajevbench.scores.v1` result includes overall and subset metrics, coverage, errors, model configuration and asset hashes.
 
-`--resume` continues pending or failed tasks under matching assets and configuration. Scoring uses the latest attempt for each task and validates the saved output again. HTTP scoring reconstructs answers from recorded service responses and verifies request hashes and service identity. Authentication, endpoint and identity errors stop a run; task-level errors are recorded in coverage and Accuracy.
+`--resume` continues pending or failed tasks under matching assets and configuration. A successful attempt ends that task's journal history. Both resume and scoring verify the request hash of every attempt, including failed attempts that were later retried. Scoring uses the latest attempt for each task and validates the saved output again. HTTP scoring reconstructs answers from recorded service responses and verifies the wire request hashes and service identity. Authentication, endpoint and identity errors stop a run; task-level errors are recorded in coverage and Accuracy.
 
 See the [quick start](quickstart.md) for commands.

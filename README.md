@@ -141,6 +141,10 @@ python -m datajevbench score --run runs/your-model-v05
 ```
 
 Scoring writes `scores.json` without model calls. `run --resume` retries pending and failed tasks under matching assets and configuration, retaining all attempts.
+If a process is interrupted during the final result write, resuming discards an incomplete
+last line and reports its byte count in `discarded_partial_result_bytes`. Earlier complete
+attempts are retained. Invalid newline-terminated records still stop the run. Use one
+writer per run directory.
 
 ## Contributing and reproduction
 

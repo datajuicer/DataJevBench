@@ -13,6 +13,16 @@ Use Python 3.10+. Run the commands below from the repository root. Keep task sta
 
 Use repository Issues or pull requests. Keep v0.5 content, scorer bytes and asset hashes fixed. Task corrections require a separately reviewed content version. New checkpoints receive distinct result entries.
 
+## Submitting evaluation results
+
+Open an Issue or pull request with the model/checkpoint revision, evaluation date, benchmark and evaluation-code revisions, backend and inference settings, and valid/expected coverage. Provide `environment.json`, `results.jsonl` and `scores.json` at a fixed artifact revision, with their SHA256 hashes. Remove credentials and review responses for private content before sharing. Confirm that the submitted results may be published; report any benchmark-specific training or tuning.
+
+Gated and pre-release models may be submitted. State how the weights can be accessed and whether publication must wait for a release date. Publicly downloadable weights are not a prerequisite for reviewing saved evaluation records; model access is needed only if maintainers separately rerun inference.
+
+Maintainers download the records, check their hashes and frozen task/input/scorer identities, and recompute scores with the repository's trusted scorer. They compare overall and subset metrics and coverage with the submitted scores before updating the leaderboard. Record the reviewed model and artifact revisions, recomputation outcome and any limitations in the submission thread. Offline score verification checks the submitted records; it does not establish that maintainers reran the model or verified its training history.
+
+After verification, maintainers can add the entry to `results/leaderboard.json`, retain a fixed-revision evidence link and the submission link in its `evidence`, regenerate the README tables and publication manifest, and run the repository checks before merging. For new maintainer evaluations, use the maintainer-measured scores for the published entry and preserve the submitted scores separately. Publish reviewed per-task evidence under `results/evidence/` and link it from the [evidence index](../results/README.md). The VisionJEV example uses one compact JSON: outer model/configuration/asset hashes and score summaries, then only each task ID, answer and full-precision probabilities in frozen candidate order. Complete logs and detailed reviews remain in maintainer storage and can be provided separately. Unreviewed raw runs and local operational files stay outside source control. Existing historical entries retain their recorded evidence status; no retrospective prediction upload is required. Once the maintainer update is published, link that commit and the review evidence in the original submission thread and close the submission PR if its changes were incorporated separately.
+
 ## Checks
 
 ```bash
@@ -46,7 +56,7 @@ Generate the shared illustration with `python scripts/atlas_illustration.py`, wh
 
 ## Data and releases
 
-The public task pair is included; its format is documented in [benchmark/README.md](../benchmark/README.md). [Publication policy](data-publication.md) specifies stable IDs, minimal provenance, original/public hashes and historical-run identity. Keep the original-to-public ID mapping outside source control. Keep audits, raw runs, model weights, credentials and local deployment settings outside source control.
+The public task pair is included; its format is documented in [benchmark/README.md](../benchmark/README.md). [Publication policy](data-publication.md) specifies stable IDs, minimal provenance, original/public hashes and historical-run identity. Keep the original-to-public ID mapping outside source control. Keep local audits, unreviewed raw runs, model weights, credentials and local deployment settings outside source control. Reviewed public evidence bundles under `results/evidence/` are the explicit exception for new evaluations.
 
 The content manifest remains in `releases/v0.5/manifest.json`. `releases/publication.json` is generated source-publication metadata; it excludes its own hash. After source changes, regenerate it and validate:
 

@@ -1,3 +1,6 @@
+# Keep source-publication hashes stable across Git checkout platforms.
+* text=auto eol=lf
+
 # The v0.5 release verifies these files against byte-level SHA-256 digests.
 /benchmark/records.jsonl text eol=lf
 /benchmark/inputs.jsonl text eol=lf

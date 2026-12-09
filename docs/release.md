@@ -10,6 +10,10 @@ Publication 0.5.4 consolidates contribution and attribution documents under `doc
 
 Publication 0.5.5 adopts a data-only MIT grant for project-authored contributions, preserves third-party source terms, and marks the repository-specific code, documentation and illustration license as pending owner selection. Citation authorship is Data-Juicer Team. Earlier license grants are not revoked; benchmark content and scoring are unchanged.
 
+Publication 0.5.6 documents manual result submissions and maintainer evaluation evidence, adds the VisionJEV-v0.2-9B H20 result (69.4%) with compact predictions, and refreshes source hashes after PR #2. Text checkout uses LF for reproducible source hashes. Benchmark content, scorer and historical measurements are unchanged.
+
+If a Windows checkout still fails source hash checks after updating to publication 0.5.6, use a fresh checkout of the same revision. Git can leave CRLF line endings in files it did not rewrite during the update.
+
 ## Task set
 
 The benchmark contains 500 tasks: D1 90, D2 90, D3 80, D4 100, D5 80 and D6 60. There are 480 choice questions and 20 ordinal score questions, with 300 English and 200 Chinese instructions.

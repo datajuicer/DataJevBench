@@ -8,7 +8,7 @@
 <p align="center">
   <a href="benchmark/README.md"><img alt="500 tasks" src="https://img.shields.io/badge/tasks-500-2ea44f"></a>
   <a href="#what-is-measured"><img alt="6 subsets" src="https://img.shields.io/badge/subsets-6-8250df"></a>
-  <a href="#results"><img alt="14 evaluated models" src="https://img.shields.io/badge/evaluated_models-14-0969da"></a>
+  <a href="#results"><img alt="15 evaluated models" src="https://img.shields.io/badge/evaluated_models-15-0969da"></a>
   <a href="https://github.com/datajuicer"><img alt="DataJuicer Team" src="https://img.shields.io/badge/team-DataJuicer-0969da?logo=github"></a>
   <a href="https://github.com/datajuicer/data-juicer"><img alt="Supported by Data-Juicer" src="https://img.shields.io/badge/supported_by-Data--Juicer-e68a00?logo=github"></a>
   <a href="LICENSE"><img alt="Data license: MIT; source terms apply" src="https://img.shields.io/badge/data_license-MIT-blue"></a>
@@ -90,7 +90,7 @@ Results cover 500 tasks per model, using each model's recorded inference configu
 
 <!-- results:start -->
 
-Evaluation snapshot: **2026-10-28**
+Evaluation snapshot: **2026-12-09**
 
 | Rank | Model | Accuracy ↑ | Valid answers | ECE10 ↓ | Brier ↓ |
 | ---: | --- | ---: | ---: | ---: | ---: |
@@ -107,7 +107,8 @@ Evaluation snapshot: **2026-10-28**
 | 11 | Cloudflare Clef (27B) | 73.6% | 500/500 | 0.0787 | 0.3670 |
 | 12 | Microsoft Decision-1 | 72.6% | 500/500 | 0.0948 | 0.3797 |
 | 13 | GPT-6 Luna Decisions | 71.2% | 500/500 | 0.1047 | 0.4162 |
-| 14 | Strands Decider 26B-A4B (Gemma 4) | 60.6% | 500/500 | 0.0779 | 0.4873 |
+| 14 | VisionJEV-v0.2-9B | 69.4% | 500/500 | 0.0622 | 0.3982 |
+| 15 | Strands Decider 26B-A4B (Gemma 4) | 60.6% | 500/500 | 0.0779 | 0.4873 |
 
 <!-- results:end -->
 
@@ -144,11 +145,15 @@ Scoring writes `scores.json` without model calls. `run --resume` retries pending
 
 ## Contributing and reproduction
 
-Open an **Issue** with the model/checkpoint, `scores.json`, inference settings and code revision when contributing results. For code changes, run:
+If you've evaluated a model on DataJevBench, you're welcome to share the results in an issue or pull request. See the [submission guide](docs/CONTRIBUTING.md#submitting-evaluation-results) for what to include.
+
+Run the repository checks before submitting code changes.
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python scripts/check_repo.py
 ```
+
+New maintainer evaluations have [per-task evidence and replay instructions](results/README.md); historical entries are not backfilled.
 
 [results/leaderboard.json](results/leaderboard.json) is the single source for both README tables and the site. Historical per-task predictions are not bundled; checking snapshot consistency is not historical score replay. Existing scores retain their original source-data hashes; the public ID conversion did not rerun models. See [reproducibility](docs/reproducibility.md).
 

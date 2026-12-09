@@ -8,7 +8,7 @@
 <p align="center">
   <a href="benchmark/README.md"><img alt="500 道题" src="https://img.shields.io/badge/tasks-500-2ea44f"></a>
   <a href="#测什么"><img alt="6 个子集" src="https://img.shields.io/badge/subsets-6-8250df"></a>
-  <a href="#评测结果"><img alt="14 个已评测模型" src="https://img.shields.io/badge/evaluated_models-14-0969da"></a>
+  <a href="#评测结果"><img alt="15 个已评测模型" src="https://img.shields.io/badge/evaluated_models-15-0969da"></a>
   <a href="https://github.com/datajuicer"><img alt="DataJuicer Team" src="https://img.shields.io/badge/team-DataJuicer-0969da?logo=github"></a>
   <a href="https://github.com/datajuicer/data-juicer"><img alt="由 Data-Juicer 提供支持" src="https://img.shields.io/badge/supported_by-Data--Juicer-e68a00?logo=github"></a>
   <a href="LICENSE"><img alt="数据许可：MIT；第三方来源条款继续适用" src="https://img.shields.io/badge/data_license-MIT-blue"></a>
@@ -90,7 +90,7 @@ v0.5 的概率和容差为 **`1e-3`**，通过校验的概率按返回值直接�
 
 <!-- results:start -->
 
-评测快照: **2026-10-28**
+评测快照: **2026-12-09**
 
 | 名次 | 模型 | Accuracy ↑ | 有效回答 | ECE10 ↓ | Brier ↓ |
 | ---: | --- | ---: | ---: | ---: | ---: |
@@ -107,7 +107,8 @@ v0.5 的概率和容差为 **`1e-3`**，通过校验的概率按返回值直接�
 | 11 | Cloudflare Clef (27B) | 73.6% | 500/500 | 0.0787 | 0.3670 |
 | 12 | Microsoft Decision-1 | 72.6% | 500/500 | 0.0948 | 0.3797 |
 | 13 | GPT-6 Luna Decisions | 71.2% | 500/500 | 0.1047 | 0.4162 |
-| 14 | Strands Decider 26B-A4B (Gemma 4) | 60.6% | 500/500 | 0.0779 | 0.4873 |
+| 14 | VisionJEV-v0.2-9B | 69.4% | 500/500 | 0.0622 | 0.3982 |
+| 15 | Strands Decider 26B-A4B (Gemma 4) | 60.6% | 500/500 | 0.0779 | 0.4873 |
 
 <!-- results:end -->
 
@@ -144,11 +145,15 @@ python -m datajevbench score --run runs/your-model-v05
 
 ## 贡献与复现
 
-提交新成绩时，请在本仓库开一个 **Issue**，附上模型/checkpoint、`scores.json`、推理配置和代码版本。代码修改前运行：
+欢迎通过 Issue 或 PR 分享你在 DataJevBench 上的评测结果。需要准备的材料见[成绩提交指南](docs/CONTRIBUTING.md#submitting-evaluation-results)。
+
+提交代码改动前，请运行仓库检查。
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python scripts/check_repo.py
 ```
+
+新增维护者复测的[逐题结果与复算说明](results/README.md)统一收录；历史条目暂不补录。
 
 [results/leaderboard.json](results/leaderboard.json) 是 README 表格和网站的唯一成绩数据源。当前源码不含历史逐题预测；检查表格一致性不等于重放历史成绩。已有成绩保留原始数据哈希，本次公开 ID 转换没有重新运行模型。详见[复现说明](docs/reproducibility.md)。
 

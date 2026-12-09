@@ -1,4 +1,4 @@
-include LICENSE README.md README.zh-CN.md docs/NOTICE .gitignore
+include LICENSE README.md README.zh-CN.md docs/NOTICE .gitattributes .gitignore
 recursive-include .github *.yml
 recursive-include releases *.json *.md
 recursive-include docs *.md
@@ -7,6 +7,6 @@ recursive-include scripts *.py
 recursive-include tests *.py
 recursive-include site *.html *.css *.js
 recursive-include assets *.svg *.png
-recursive-include results *.json
+recursive-include results *.json *.md
 recursive-include benchmark *.md *.jsonl
 recursive-include configs *.example.json

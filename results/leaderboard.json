@@ -1,7 +1,7 @@
 {
   "schema": "datajevbench.board.v1",
   "release": "0.5",
-  "evaluated_at": "2026-10-28",
+  "evaluated_at": "2026-12-09",
   "metric": "micro_accuracy",
   "dataset_sha256": "ef027c37a60cfc556621ee4389389d85cd04a37b548d15d6ac9933d583a44905",
   "inputs_sha256": "ab05b81decf92417a6778898408662979ff6406bd00909577ed4be6f781c09b1",
@@ -1380,6 +1380,132 @@
           "strands_decider_config.json": "c9d2d08ce11ba1e07c33069d1fa4494384797c981f076fc69ba563dfd3ef6dc3",
           "head.safetensors": "026c2b5fdc76582470674ed444aa464ab6d963fba40fe72f41055bb09ab4f119"
         }
+      }
+    },
+    {
+      "id": "20261209-visionjev-v02-9b-h20",
+      "model": "VisionJEV-v0.2-9B",
+      "model_id": "taoszhang/VisionJEV-v0.2-9B",
+      "model_revision": "6facb3988b98d2d04ad5d3bf675f57f8c0927933",
+      "evaluated_at": "2026-12-09",
+      "backend": "D3 native runtime / SystemOne HTTP",
+      "inference_note": "Maintainer H20 evaluation; BF16 backbone, FP32 native choice readout, temperature 1, batch 1; no permutation averaging. Author submitted 69.6% on A800; maintainer result is 69.4%.",
+      "settings": {
+        "model_repo": "taoszhang/VisionJEV-v0.2-9B",
+        "model_revision": "6facb3988b98d2d04ad5d3bf675f57f8c0927933",
+        "method": "native d3_server.serve over D3.from_pretrained, original compiler and typed readout",
+        "dtype": "bfloat16 backbone / float32 readout and softmax",
+        "attention_mode": "noncausal_full_attention",
+        "temperature": 1.0,
+        "permutation_average": false,
+        "max_length": 131072,
+        "batch_size": 1,
+        "kernels": {
+          "torch_chunk_gated_delta_rule": "fla.ops.gated_delta_rule.chunk.chunk_gated_delta_rule",
+          "causal_conv1d_fn": "torch-reference",
+          "fla": "0.5.1"
+        },
+        "python": "3.12.13",
+        "cuda": "12.8",
+        "gpu": "NVIDIA H20",
+        "packages": {
+          "torch": "2.11.0+cu128",
+          "transformers": "5.16.1",
+          "flash-linear-attention": "0.5.1"
+        }
+      },
+      "overall": {
+        "accuracy": 0.694,
+        "brier": 0.39820433376606446,
+        "correct": 347,
+        "ece": 0.06223018172260833,
+        "missing": 0,
+        "probabilistic": 500,
+        "total": 500,
+        "valid": 500
+      },
+      "by_subset": {
+        "D1": {
+          "accuracy": 0.7666666666666667,
+          "brier": 0.2929007159099874,
+          "correct": 69,
+          "ece": 0.08254871869530259,
+          "missing": 0,
+          "probabilistic": 90,
+          "total": 90,
+          "valid": 90
+        },
+        "D2": {
+          "accuracy": 0.45555555555555555,
+          "brier": 0.6382423556689223,
+          "correct": 41,
+          "ece": 0.09119542139443165,
+          "missing": 0,
+          "probabilistic": 90,
+          "total": 90,
+          "valid": 90
+        },
+        "D3": {
+          "accuracy": 0.7375,
+          "brier": 0.32248685412640393,
+          "correct": 59,
+          "ece": 0.12534606547894803,
+          "missing": 0,
+          "probabilistic": 80,
+          "total": 80,
+          "valid": 80
+        },
+        "D4": {
+          "accuracy": 0.74,
+          "brier": 0.32057536030940853,
+          "correct": 74,
+          "ece": 0.07805531268110427,
+          "missing": 0,
+          "probabilistic": 100,
+          "total": 100,
+          "valid": 100
+        },
+        "D5": {
+          "accuracy": 0.7625,
+          "brier": 0.34402102602794693,
+          "correct": 61,
+          "ece": 0.13350887768707081,
+          "missing": 0,
+          "probabilistic": 80,
+          "total": 80,
+          "valid": 80
+        },
+        "D6": {
+          "accuracy": 0.7166666666666667,
+          "brier": 0.49868539996069206,
+          "correct": 43,
+          "ece": 0.18130633581653477,
+          "missing": 0,
+          "probabilistic": 60,
+          "total": 60,
+          "valid": 60
+        }
+      },
+      "evidence": {
+        "type": "maintainer_inference",
+        "submission": "https://github.com/datajuicer/DataJevBench/pull/1",
+        "predictions_path": "results/evidence/visionjev-v0.2-9b-h20-20261209/predictions.json",
+        "review_path": "results/evidence/visionjev-v0.2-9b-h20-20261209/README.md",
+        "raw_results_sha256": "5d3f25626b84eb10ca62b33e7101f3ae83da6fe11c989c62e45211af702d6d85",
+        "predictions_sha256": "4f389f7a0d23ad8f4fbdfb9cd2a536090cb03281bf3b8070ed96c1078850ab63",
+        "source_scores_sha256": "1a18eca4ef6e5768ccf66c48dbdb30710d3fbac433e43765e2a124396e6a4038",
+        "environment_sha256": "1b29a81e9132d76daccf2528dc460204329e36d58e93da823fee0a2fe9ef0d45",
+        "benchmark_source_revision": "2514dba003551c8f9a6099843f367eea7e2ccd89",
+        "dataset_sha256": "c70fdb38df9fd5329ddb226942823977cd477241678f6bb58093efe827bf3588",
+        "inputs_sha256": "5360d9f2992558fb30729c81ecbeb9e4f55bc1b0b21b3787ad96ae98631b4c0f",
+        "scorer_sha256": "4286dd5aae0c01949b2dc75052733cf5ee0bb70c5df4142be2817fc5f8070181",
+        "submitted_result": {
+          "accuracy": 0.696,
+          "correct": 348,
+          "total": 500,
+          "artifact_repo": "https://huggingface.co/datasets/taoszhang/VisionJEV-v0.2-9B-eval-results/tree/10088bfe7eb7def4e79287a8d81b75ad4902e32f"
+        },
+        "availability": "Compact per-task predictions bundled; complete raw logs retained by maintainers."
       }
     }
   ]

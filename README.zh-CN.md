@@ -8,7 +8,7 @@
 <p align="center">
   <a href="benchmark/README.md"><img alt="500 道题" src="https://img.shields.io/badge/tasks-500-2ea44f"></a>
   <a href="#测什么"><img alt="6 个子集" src="https://img.shields.io/badge/subsets-6-8250df"></a>
-  <a href="#评测结果"><img alt="15 个已评测模型" src="https://img.shields.io/badge/evaluated_models-15-0969da"></a>
+  <a href="#评测结果"><img alt="16 个已评测模型" src="https://img.shields.io/badge/evaluated_models-16-0969da"></a>
   <a href="https://github.com/datajuicer"><img alt="DataJuicer Team" src="https://img.shields.io/badge/team-DataJuicer-0969da?logo=github"></a>
   <a href="https://github.com/datajuicer/data-juicer"><img alt="由 Data-Juicer 提供支持" src="https://img.shields.io/badge/supported_by-Data--Juicer-e68a00?logo=github"></a>
   <a href="LICENSE"><img alt="数据许可：MIT；第三方来源条款继续适用" src="https://img.shields.io/badge/data_license-MIT-blue"></a>
@@ -90,25 +90,26 @@ v0.5 的概率和容差为 **`1e-3`**，通过校验的概率按返回值直接�
 
 <!-- results:start -->
 
-评测快照: **2026-12-09**
+评测快照: **2026-12-10**
 
 | 名次 | 模型 | Accuracy ↑ | 有效回答 | ECE10 ↓ | Brier ↓ |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 1 | vLLM-SR d3-ultra | 83.4% | 500/500 | 0.0669 | 0.2405 |
-| 2 | AutoTrust-JEV-27B v1.1 | 82.4% | 500/500 | 0.0465 | 0.2341 |
-| 2 | GLiDE | 82.4% | 500/500 | 0.0309 | 0.2404 |
-| 4 | vLLM-SR d3 (27B) | 81.6% | 500/500 | 0.0311 | 0.2477 |
-| 5 | Mammoth-1 | 80.6% | 500/500 | 0.0483 | 0.2744 |
-| 6 | Perplexity Decider v1.2 (27B) | 80.2% | 500/500 | 0.0431 | 0.2783 |
-| 7 | StartLux Decision v1.1 27B Instant | 78.8% | 500/500 | 0.0442 | 0.2592 |
-| 8 | Mercury Decide (Inception) | 78.4% | 500/500 | 0.1416 | 0.3600 |
-| 9 | Jeffan-31B-1710 | 74.4% | 500/500 | 0.0827 | 0.3731 |
-| 10 | Jev 1.14 | 73.8% | 476/500 | — | — |
-| 11 | Cloudflare Clef (27B) | 73.6% | 500/500 | 0.0787 | 0.3670 |
-| 12 | Microsoft Decision-1 | 72.6% | 500/500 | 0.0948 | 0.3797 |
-| 13 | GPT-6 Luna Decisions | 71.2% | 500/500 | 0.1047 | 0.4162 |
-| 14 | VisionJEV-v0.2-9B | 69.4% | 500/500 | 0.0622 | 0.3982 |
-| 15 | Strands Decider 26B-A4B (Gemma 4) | 60.6% | 500/500 | 0.0779 | 0.4873 |
+| 1 | WeMM-Decision-27B | 84.4% | 500/500 | 0.0516 | 0.2183 |
+| 2 | vLLM-SR d3-ultra | 83.4% | 500/500 | 0.0669 | 0.2405 |
+| 3 | AutoTrust-JEV-27B v1.1 | 82.4% | 500/500 | 0.0465 | 0.2341 |
+| 3 | GLiDE | 82.4% | 500/500 | 0.0309 | 0.2404 |
+| 5 | vLLM-SR d3 (27B) | 81.6% | 500/500 | 0.0311 | 0.2477 |
+| 6 | Mammoth-1 | 80.6% | 500/500 | 0.0483 | 0.2744 |
+| 7 | Perplexity Decider v1.2 (27B) | 80.2% | 500/500 | 0.0431 | 0.2783 |
+| 8 | StartLux Decision v1.1 27B Instant | 78.8% | 500/500 | 0.0442 | 0.2592 |
+| 9 | Mercury Decide (Inception) | 78.4% | 500/500 | 0.1416 | 0.3600 |
+| 10 | Jeffan-31B-1710 | 74.4% | 500/500 | 0.0827 | 0.3731 |
+| 11 | Jev 1.14 | 73.8% | 476/500 | — | — |
+| 12 | Cloudflare Clef (27B) | 73.6% | 500/500 | 0.0787 | 0.3670 |
+| 13 | Microsoft Decision-1 | 72.6% | 500/500 | 0.0948 | 0.3797 |
+| 14 | GPT-6 Luna Decisions | 71.2% | 500/500 | 0.1047 | 0.4162 |
+| 15 | VisionJEV-v0.2-9B | 69.4% | 500/500 | 0.0622 | 0.3982 |
+| 16 | Strands Decider 26B-A4B (Gemma 4) | 60.6% | 500/500 | 0.0779 | 0.4873 |
 
 <!-- results:end -->
 

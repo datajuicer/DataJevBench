@@ -14,6 +14,8 @@ Publication 0.5.6 documents manual result submissions and maintainer evaluation 
 
 If a Windows checkout still fails source hash checks after updating to publication 0.5.6, use a fresh checkout of the same revision. Git can leave CRLF line endings in files it did not rewrite during the update.
 
+Publication 0.5.7 adds the WeMM-Decision-27B maintainer H20 result (84.4%) with 500 compact predictions and a fixed-revision submission link. The two runs produced the same overall accuracy and differed on two answers. Published subset and calibration metrics use the maintainer run.
+
 ## Task set
 
 The benchmark contains 500 tasks: D1 90, D2 90, D3 80, D4 100, D5 80 and D6 60. There are 480 choice questions and 20 ordinal score questions, with 300 English and 200 Chinese instructions.

@@ -1,7 +1,7 @@
 {
   "schema": "datajevbench.board.v1",
   "release": "0.5",
-  "evaluated_at": "2026-12-09",
+  "evaluated_at": "2026-12-10",
   "metric": "micro_accuracy",
   "dataset_sha256": "ef027c37a60cfc556621ee4389389d85cd04a37b548d15d6ac9933d583a44905",
   "inputs_sha256": "ab05b81decf92417a6778898408662979ff6406bd00909577ed4be6f781c09b1",
@@ -1504,6 +1504,182 @@
           "correct": 348,
           "total": 500,
           "artifact_repo": "https://huggingface.co/datasets/taoszhang/VisionJEV-v0.2-9B-eval-results/tree/10088bfe7eb7def4e79287a8d81b75ad4902e32f"
+        },
+        "availability": "Compact per-task predictions bundled; complete raw logs retained by maintainers."
+      }
+    },
+    {
+      "id": "20261210-wemm-decision-27b-h20",
+      "model": "WeMM-Decision-27B",
+      "model_id": "tencent/WeMM-Decision-27B",
+      "model_revision": "0c1a9f3bbeb78e5338bbfca719c0ffe97b79ff95",
+      "evaluated_at": "2026-12-10",
+      "backend": "WeMM native runtime / SystemOne HTTP",
+      "inference_note": "Maintainer H20 evaluation; BF16 backbone, FP32 native choice readout, repeat prompt and default Loop; temperature 1, batch 1, no truncation or permutation averaging. Author and maintainer both scored 84.4%; 498/500 answers match.",
+      "settings": {
+        "model_repo": "tencent/WeMM-Decision-27B",
+        "model_revision": "0c1a9f3bbeb78e5338bbfca719c0ffe97b79ff95",
+        "method": "Unmodified native WeMMDecision.from_pretrained and wemm_decision_server.serve",
+        "dtype": "BF16 backbone; FP32 readout/softmax",
+        "attention_mode": "noncausal_full_attention",
+        "prompt": "repeat",
+        "loop_config": {
+          "text": {
+            "blocks": [
+              {
+                "layers": [
+                  24,
+                  36
+                ],
+                "alphas": [
+                  1.0,
+                  0.25
+                ]
+              },
+              {
+                "layers": [
+                  36,
+                  48
+                ],
+                "alphas": [
+                  1.0,
+                  0.25
+                ]
+              }
+            ]
+          },
+          "vision": {
+            "blocks": []
+          }
+        },
+        "temperature": 1.0,
+        "permutation_average": false,
+        "max_length": null,
+        "batch_size": 1,
+        "kernels": {
+          "torch_chunk_gated_delta_rule": "torch-reference",
+          "causal_conv1d_fn": "causal_conv1d.causal_conv1d_interface.causal_conv1d_fn",
+          "fla": "0.6.1"
+        },
+        "packages": {
+          "torch": "2.11.0+cu128",
+          "transformers": "5.16.1",
+          "fla-core": "0.6.1",
+          "causal-conv1d": "1.7.0",
+          "pillow": "12.3.0",
+          "triton": "3.6.0"
+        },
+        "gpu": "NVIDIA H20",
+        "text_repeat_max_tokens": 3000,
+        "loop_active": true,
+        "ocr_enabled": true,
+        "cuda": "12.8",
+        "runtime_files_sha256": {
+          "wemm_decision_runtime.py": "6393b33b9bb420dd55aac2a30855948aaedff9ec567200a7d97835bf54ef121e",
+          "wemm_decision_server.py": "93e1ec631bde85cc43af83ce432b93cbfa96bbd6252c2d4237f85c0f6acd60dc",
+          "wemm_decision_format.py": "63139f5ff82fb2f7528869e0583a82f8d30253383a9fcab70542cc6c03c5b8bc",
+          "wemm_decision_kernels.py": "21e081ea33b69b2e729027101011c346e693795c22c33d71a1f23a0a261be7b4",
+          "decision_config.json": "0239450d9ca9894d1b85354ab3f1b892b72db90200a069bc1a989e38c60b4f9f",
+          "readout.safetensors": "73314d7ba0751dd5061ef7cad3526504bf34d206ef4700e01d0f11e8194fb73d"
+        },
+        "python": "3.12.13"
+      },
+      "overall": {
+        "total": 500,
+        "valid": 500,
+        "missing": 0,
+        "correct": 422,
+        "accuracy": 0.844,
+        "probabilistic": 500,
+        "ece": 0.05158512135880152,
+        "brier": 0.21826684612782504
+      },
+      "by_subset": {
+        "D1": {
+          "total": 90,
+          "valid": 90,
+          "missing": 0,
+          "correct": 74,
+          "accuracy": 0.8222222222222222,
+          "probabilistic": 90,
+          "ece": 0.062138024604215185,
+          "brier": 0.22653381650618773
+        },
+        "D2": {
+          "total": 90,
+          "valid": 90,
+          "missing": 0,
+          "correct": 71,
+          "accuracy": 0.7888888888888889,
+          "probabilistic": 90,
+          "ece": 0.10918918296522223,
+          "brier": 0.30914141113051063
+        },
+        "D3": {
+          "total": 80,
+          "valid": 80,
+          "missing": 0,
+          "correct": 70,
+          "accuracy": 0.875,
+          "probabilistic": 80,
+          "ece": 0.054279990050084034,
+          "brier": 0.16031183985388409
+        },
+        "D4": {
+          "total": 100,
+          "valid": 100,
+          "missing": 0,
+          "correct": 78,
+          "accuracy": 0.78,
+          "probabilistic": 100,
+          "ece": 0.13182669004222425,
+          "brier": 0.3237458386154601
+        },
+        "D5": {
+          "total": 80,
+          "valid": 80,
+          "missing": 0,
+          "correct": 74,
+          "accuracy": 0.925,
+          "probabilistic": 80,
+          "ece": 0.0218575982009435,
+          "brier": 0.08654726137158525
+        },
+        "D6": {
+          "total": 60,
+          "valid": 60,
+          "missing": 0,
+          "correct": 55,
+          "accuracy": 0.9166666666666666,
+          "probabilistic": 60,
+          "ece": 0.08590093021801869,
+          "brier": 0.146655676950435
+        }
+      },
+      "evidence": {
+        "type": "maintainer_inference",
+        "submission": "https://huggingface.co/datasets/Rover00/WeMM-Decision-27B-Eval-Results/tree/8f4c5b7b601155bb594fa10c4a3435e50de4faee/datajevbench",
+        "predictions_path": "results/evidence/wemm-decision-27b-h20-20261210/predictions.json",
+        "review_path": "results/evidence/wemm-decision-27b-h20-20261210/README.md",
+        "raw_results_sha256": "e10e2fe79b950b0a80ed036b440070abe462cd221f043836211ffdf4a9be8dbc",
+        "predictions_sha256": "388ff484faa71e6e4453336b816fcbb3454d8ce4b510e55b55b2a149928cf371",
+        "source_scores_sha256": "dcfa1e9d7b7138473fd06d14d3a46046fe1fce37d22ebad182f9723fafa275e8",
+        "environment_sha256": "0aa34852ed93a96f29bc9b990faf1afd8f41035159f502cb9f60feb259f215e9",
+        "benchmark_source_revision": "2514dba003551c8f9a6099843f367eea7e2ccd89",
+        "dataset_sha256": "c70fdb38df9fd5329ddb226942823977cd477241678f6bb58093efe827bf3588",
+        "inputs_sha256": "5360d9f2992558fb30729c81ecbeb9e4f55bc1b0b21b3787ad96ae98631b4c0f",
+        "scorer_sha256": "4286dd5aae0c01949b2dc75052733cf5ee0bb70c5df4142be2817fc5f8070181",
+        "submitted_result": {
+          "total": 500,
+          "valid": 500,
+          "missing": 0,
+          "correct": 422,
+          "accuracy": 0.844,
+          "probabilistic": 500,
+          "ece": 0.04986393261020451,
+          "brier": 0.21809157134527604,
+          "artifact_repo": "https://huggingface.co/datasets/Rover00/WeMM-Decision-27B-Eval-Results/tree/8f4c5b7b601155bb594fa10c4a3435e50de4faee/datajevbench",
+          "recorded_model_revision": "local"
         },
         "availability": "Compact per-task predictions bundled; complete raw logs retained by maintainers."
       }

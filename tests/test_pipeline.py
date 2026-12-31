@@ -5,7 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from datajevbench.core import CriticalInferenceError, read_json, run_evaluation, score_run, sha256, validate_response, verify_assets
+from datajevbench.core import (CriticalInferenceError, compare_runs, read_json, run_evaluation,
+                               score_run, sha256, validate_response, verify_assets)
 
 
 def task(iid, expected, subset):
@@ -46,6 +47,55 @@ class PipelineTest(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+
+    def test_compare_finds_offsetting_changes_without_writing_scores(self):
+        left, right = self.root / "left", self.root / "right"
+        run_evaluation(self.assets, left, lambda request: {"answer": "A"}, self.identity)
+        run_evaluation(self.assets, right, lambda request: {"answer": "B"}, self.identity)
+        # File order may differ when runs are resumed.
+        log = right / "results.jsonl"
+        log.write_text("".join(reversed(log.read_text().splitlines(keepends=True))), encoding="utf-8")
+        comparison = compare_runs(self.assets, left, right)
+        self.assertEqual(comparison["accuracy_delta"], 0.0)
+        self.assertEqual(comparison["changes"], [
+            {"id": "one", "subset": "D1", "baseline": "correct", "candidate": "incorrect"},
+            {"id": "two", "subset": "D2", "baseline": "incorrect", "candidate": "correct"},
+        ])
+        for folder in (left, right):
+            self.assertFalse((folder / "scores.json").exists())
+
+    def test_compare_separates_missing_errors_and_retried_answers(self):
+        left, right = self.root / "left", self.root / "right"
+        run_evaluation(self.assets, left, lambda request: {"answer": "A"}, self.identity, limit=1)
+
+        def fail(request):
+            raise RuntimeError("unavailable")
+
+        run_evaluation(self.assets, right, fail, self.identity)
+        comparison = compare_runs(self.assets, left, right)
+        self.assertEqual(comparison["transitions"], {"correct": {"error": 1}, "missing": {"error": 1}})
+        self.assertEqual(comparison["accuracy_delta"], -0.5)
+        self.assertFalse(comparison["baseline"]["complete"])
+        self.assertEqual(comparison["candidate"]["errors"], 2)
+
+        run_evaluation(self.assets, right, lambda request: {"answer": "A"}, self.identity, resume=True)
+        resumed = compare_runs(self.assets, left, right)
+        self.assertEqual(resumed["transitions"], {"correct": {"correct": 1}, "missing": {"incorrect": 1}})
+        self.assertEqual(resumed["candidate"]["errors"], 0)
+        self.assertEqual([row["id"] for row in resumed["changes"]], ["two"])
+
+    def test_compare_revalidates_both_runs(self):
+        left, right = self.root / "left", self.root / "right"
+        for folder in (left, right):
+            run_evaluation(self.assets, folder, lambda request: {"answer": "A"}, self.identity)
+            score_run(self.assets, folder)
+        metadata = right / "environment.json"
+        record = read_json(metadata)
+        record["scorer_sha256"] = "stale"
+        metadata.write_text(json.dumps(record), encoding="utf-8")
+        for pair in ((left, right), (right, left)):
+            with self.assertRaisesRegex(ValueError, "scorer_sha256"):
+                compare_runs(self.assets, *pair)
 
     def test_gold_free_run_resume_score(self):
         seen = []

@@ -67,6 +67,18 @@ python -m datajevbench score --run runs/your-model-v05
 
 Use `run --resume` with the original arguments to retry pending or failed tasks. Assets, model configuration, adapter code and diagnostic limit must match. Successful tasks are skipped and all attempts remain in the log. Scoring uses the latest attempt for each task.
 
+## Compare saved runs
+
+Two runs with the same accuracy can miss different tasks. To identify regressions and recoveries, compare their saved logs offline.
+
+```bash
+python -m datajevbench compare --baseline runs/before --candidate runs/after
+```
+
+This replays the latest attempt for each task under the same release and validation rules as `score`. It reads `environment.json` and `results.jsonl` in both directories and prints JSON without writing either run. `accuracy_delta` is candidate minus baseline on the full task set, including for diagnostic runs. Check each side's `complete`, `errors` and `overall.valid` before interpreting a delta.
+
+`transitions` counts every task by baseline outcome and then candidate outcome. For example, `transitions.correct.incorrect` counts regressions among answered tasks. Errors and absent tasks appear separately as `error` and `missing`. Only observed transitions appear. `changes` lists the IDs, subsets and outcomes of changed tasks in release order. Two different wrong answers both count as `incorrect`.
+
 ## Check the repository without model access
 
 ```bash

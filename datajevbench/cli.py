@@ -7,7 +7,8 @@ import importlib
 import json
 from pathlib import Path
 
-from .core import RELEASE_VERSION, load_engine, read_json, run_evaluation, score_run, sha256, verify_assets
+from .core import (RELEASE_VERSION, compare_runs, load_engine, read_json, run_evaluation,
+                   score_run, sha256, verify_assets)
 
 
 def reject_credentials(value, path="settings"):
@@ -57,6 +58,11 @@ def parser() -> argparse.ArgumentParser:
     score = sub.add_parser("score", help="Score a run with the versioned v0.5 scorer")
     assets_options(score)
     score.add_argument("--run", type=Path, required=True)
+
+    compare = sub.add_parser("compare", help="Compare two saved runs task by task without changing them")
+    assets_options(compare)
+    compare.add_argument("--baseline", type=Path, required=True)
+    compare.add_argument("--candidate", type=Path, required=True)
 
     return command
 
@@ -118,6 +124,8 @@ def main(argv: list[str] | None = None) -> None:
             output = run_evaluation(assets, args.out, engine, identity, args.resume, args.limit)
         elif args.command == "score":
             output = score_run(assets, args.run)
+        elif args.command == "compare":
+            output = compare_runs(assets, args.baseline, args.candidate)
     print(json.dumps(output, ensure_ascii=False, indent=2))
 
 

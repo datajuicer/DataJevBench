@@ -221,7 +221,8 @@ def run_evaluation(assets: dict, out: Path, engine, identity: dict, resume: bool
             "total": len(selected), "results": str(results_path)}
 
 
-def score_run(assets: dict, run_dir: Path, write: bool = True) -> dict:
+def _score_with_events(assets: dict, run_dir: Path) -> tuple[dict, dict]:
+    """Replay a run once and return the score and its validated latest events."""
     metadata_path, results_path = run_dir / "environment.json", run_dir / "results.jsonl"
     metadata = read_json(metadata_path)
     if metadata.get("schema") != "datajevbench.run.v1" or metadata.get("release") != RELEASE_VERSION:
@@ -289,6 +290,52 @@ def score_run(assets: dict, run_dir: Path, write: bool = True) -> dict:
               "overall": overall, "by_subset": by_subset}
     if service_identities:
         result["service_identity"] = service_identities[0]
+    return result, latest
+
+
+def score_run(assets: dict, run_dir: Path, write: bool = True) -> dict:
+    result, _ = _score_with_events(assets, run_dir)
     if write:
         write_json(run_dir / "scores.json", result)
     return result
+
+
+def compare_runs(assets: dict, baseline: Path, candidate: Path) -> dict:
+    """Compare task outcomes on one verified release without rewriting either run."""
+    left, left_events = _score_with_events(assets, baseline)
+    right, right_events = _score_with_events(assets, candidate)
+
+    def outcome(task, event):
+        if event is None:
+            return "missing"
+        if event["status"] == "error":
+            return "error"
+        scored = score_predictions([task], [event["prediction"]])
+        return "correct" if scored["correct"] else "incorrect"
+
+    changes = []
+    transitions = {}
+    for task in assets["tasks"]:
+        iid = task["id"]
+        before = outcome(task, left_events.get(iid))
+        after = outcome(task, right_events.get(iid))
+        counts = transitions.setdefault(before, {})
+        counts[after] = counts.get(after, 0) + 1
+        if before != after:
+            changes.append({"id": iid, "subset": task["provenance"]["subset"],
+                            "baseline": before, "candidate": after})
+
+    def summary(scores):
+        return {field: scores[field] for field in (
+            "environment_sha256", "results_sha256", "complete", "attempted",
+            "errors", "fatal_errors", "overall", "by_subset",
+        )}
+
+    return {
+        "schema": "datajevbench.comparison.v1", "release": RELEASE_VERSION,
+        "dataset_sha256": assets["dataset_sha256"], "inputs_sha256": assets["inputs_sha256"],
+        "scorer_sha256": assets["scorer_sha256"],
+        "baseline": summary(left), "candidate": summary(right),
+        "accuracy_delta": right["overall"]["accuracy"] - left["overall"]["accuracy"],
+        "transitions": transitions, "changes": changes,
+    }
